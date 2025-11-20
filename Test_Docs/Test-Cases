@@ -1,0 +1,95 @@
+# Test Cases – TMDB Discover Demo Application
+
+## 1. Category Filter Test Cases
+
+| TC ID | Test Case Description | Steps | Expected Result |
+|-------|------------------------|--------|------------------|
+| TC01 | Verify default category loads as “Popular” | Open the website | Popular tab is selected and list is displayed |
+| TC02 | Verify switching to “Trending” works | Click Trending | Trending tab gets selected; results update |
+| TC03 | Verify switching to “Newest” works | Click Newest | Results show newly released titles |
+| TC04 | Verify switching to “Top Rated” works | Click Top Rated | Results show top-rated titles |
+
+---
+
+## 2. Type Filter Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC05 | Verify Movies filter works | Select Type = Movies | All results belong to Movie type |
+| TC06 | Verify TV Shows filter works | Select Type = TV Shows | All results are TV shows |
+
+---
+
+## 3. Title Search Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC07 | Search by full title | Enter “Inception” | Inception appears in results |
+| TC08 | Search by partial keyword | Enter “man” | All results contain keyword “man” |
+| TC09 | Search with no matches | Enter random text “xyzabc” | Shows empty results or “No results found” |
+
+---
+
+## 4. Year Filter Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC10 | Filter by valid year | Enter Year = 2020 | All results released in 2020 |
+| TC11 | Year filter with boundary value | Enter Year = earliest available | Shows valid results |
+
+---
+
+## 5. Rating Filter Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC12 | Filter by rating ≥ 8 | Enter Rating = 8 | All results have rating ≥ 8 |
+| TC13 | Filter by rating ≥ 0 | Enter Rating = 0 | Shows all results without filtering out |
+
+---
+
+## 6. Genre Filter Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC14 | Filter by Action | Select Genre = Action | All displayed titles belong to Action genre |
+| TC15 | Filter by Comedy | Select Genre = Comedy | All displayed titles belong to Comedy genre |
+
+---
+
+## 7. Combined Filter Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC16 | Category + Type + Genre | Popular → Movies → Drama | All results match all 3 filters |
+| TC17 | Category + Year + Rating | Trending → Year=2019 → Rating≥7 | Results match all filters |
+
+---
+
+## 8. Pagination Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC18 | Navigate to next page | Click “Next” | New set of results load |
+| TC19 | Navigate to previous page | Go to page 2 → Click “Previous” | Returns to page 1 |
+| TC20 | Navigate to last page (negative) | Click Last page | Known issue: May not load correctly; log defect |
+
+---
+
+## 9. Slug URL Negative Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC21 | Access slug /popular directly | Open URL /popular | Page may not load properly; record actual behavior |
+| TC22 | Access slug /trending directly | Open URL /trending | If page breaks, log as defect |
+
+---
+
+## 10. API Validation Test Cases
+
+| TC ID | Description | Steps | Expected Result |
+|-------|-------------|--------|------------------|
+| TC23 | Verify API call for category change | Switch category | DevTools captures API call with status=200 |
+| TC24 | Verify API call for search | Enter a keyword | API call should have correct query parameter |
+| TC25 | Verify API call for pagination | Click Next | API request should include page=? parameter |
+
